@@ -198,22 +198,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .arm { position: absolute; z-index: 4; width: 31px; height: 145px; background: #7a503d; border-radius: 20px; bottom: 30px; transform-origin: top; }
 .arm-left { left: 31px; transform: rotate(-25deg); }
 .arm-right { right: 25px; transform: rotate(32deg); }
-.hero-stats {
-  position: absolute;
-  z-index: 8;
-  left: 48px;
-  bottom: 26px;
-  display: flex;
-  gap: 44px;
-}
-.hero-stats div { display: grid; }
-.hero-stats strong { font-family: "Manrope", sans-serif; font-size: 19px; }
-.hero-stats span { color: var(--muted); font-size: 11px; margin-top: 2px; }
 
 .courses { max-width: 1440px; margin: 0 auto; padding: 82px 48px 100px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 38px; }
 .section-kicker { color: var(--coral); margin-bottom: 12px; }
-.section-heading h2, .mentors h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: 38px; letter-spacing: -0.04em; }
+.section-heading h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: 38px; letter-spacing: -0.04em; }
 .filter-wrap { display: flex; gap: 6px; }
 .filter { border: 1px solid var(--line); background: transparent; height: 38px; padding: 0 15px; border-radius: 30px; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
 .filter.active { background: var(--ink); border-color: var(--ink); color: white; }
@@ -244,18 +233,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .progress-track { height: 3px; margin-top: 16px; background: #ddd9d0; overflow: hidden; }
 .progress-track i { display: block; height: 100%; background: var(--ink); }
 
-.mentors { max-width: 1344px; margin: 0 auto 48px; min-height: 340px; padding: 58px 64px; background: var(--ink); color: white; display: grid; grid-template-columns: 1fr 420px; align-items: center; }
-.mentor-copy h2 { max-width: 520px; font-size: 42px; }
-.mentor-copy > p:last-child { max-width: 500px; color: #aaa9af; line-height: 1.6; }
-.mentor-card { height: 220px; background: #2a2930; position: relative; overflow: hidden; display: flex; align-items: end; }
-.mentor-portrait { width: 55%; height: 100%; position: relative; background: linear-gradient(135deg, #e9694c, #ff9d82); }
-.portrait-head { position: absolute; width: 76px; height: 94px; border-radius: 48% 48% 42% 42%; background: #8a5845; left: 50%; top: 38px; transform: translateX(-50%); }
-.portrait-head::before { content: ""; position: absolute; width: 82px; height: 42px; background: #1b1a1e; border-radius: 80% 40% 30% 30%; left: -3px; top: -10px; }
-.portrait-body { position: absolute; width: 140px; height: 110px; border-radius: 70px 70px 0 0; background: #d9d4c8; bottom: -32px; left: 50%; transform: translateX(-50%); }
-.mentor-details { position: absolute; right: 18px; bottom: 18px; text-align: right; }
-.mentor-details span { display: block; color: #aaa9af; text-transform: uppercase; letter-spacing: .12em; font-size: 8px; margin-bottom: 6px; }
-.mentor-details strong { font-family: "Manrope", sans-serif; font-size: 18px; }
-.mentor-details p { margin: 5px 0 0; color: #aaa9af; font-size: 10px; }
+
+.archive { max-width: 1440px; margin: 0 auto; padding: 34px 48px 100px; }
+.episode-search { width: min(320px, 100%); height: 42px; border: 1px solid var(--line); border-radius: 30px; padding: 0 16px; background: #faf8f3; font-size: 13px; }
+.archive-status { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+.episode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.episode-card { display: grid; gap: 8px; min-width: 0; padding: 22px 20px; border: 1px solid var(--line); border-top: 6px solid var(--lavender); background: #faf8f3; color: var(--ink); text-align: left; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease; }
+.episode-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(30,29,34,.08); }
+.episode-card strong { font-family: "Manrope", sans-serif; font-size: 19px; }
+.episode-card span, .archive-source { color: var(--muted); font-size: 12px; }
+.archive-source { margin: 24px 0 0; }
+.archive-source a { color: var(--ink); }
+.track-list { margin: 24px 0 0; padding-left: 34px; }
+.track-list li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; overflow-wrap: anywhere; }
 
 .search-panel {
   position: fixed;
@@ -292,8 +282,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .content-dialog::backdrop { background: rgba(10,10,12,.72); backdrop-filter: blur(6px); }
 .content-dialog h2 { margin: 0; max-width: 90%; font-family: "Manrope", sans-serif; font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.05em; }
 .dialog-lead { margin: 18px 0; max-width: 530px; color: #5d5c62; font-size: 15px; line-height: 1.6; }
-.course-mentor { padding-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-.course-mentor strong { color: var(--ink); }
 .lesson-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 8px; }
 .lesson-heading h3 { margin: 0; font-family: "Manrope", sans-serif; font-size: 18px; }
 .lesson-heading > span { color: var(--muted); font-size: 12px; }
@@ -330,10 +318,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-art { width: 78%; height: 370px; right: -16%; bottom: 32px; opacity: .95; }
   .deck { width: 390px; height: 200px; right: -3%; }
   .student { transform: scale(.72) rotate(4deg); left: 12%; bottom: -5px; }
-  .hero-stats { left: 24px; bottom: 25px; }
   .courses { padding: 64px 24px 70px; }
   .course-grid { grid-template-columns: repeat(2, 1fr); }
-  .mentors { margin: 0 24px 24px; padding: 42px 36px; grid-template-columns: 1fr 330px; }
+  .archive { padding: 34px 24px 70px; }
+  .episode-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 620px) {
@@ -348,17 +336,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-art { width: 100%; height: 330px; right: -32%; bottom: 38px; }
   .deck { transform: scale(.72) perspective(800px) rotateX(4deg) rotateZ(-3deg); right: -5%; bottom: -2px; transform-origin: bottom right; }
   .student { transform: scale(.62) rotate(4deg); left: 3%; bottom: -20px; }
-  .hero-stats { gap: 18px; }
-  .hero-stats div:last-child { display: none; }
   .section-heading { align-items: start; gap: 24px; flex-direction: column; }
   .section-heading h2 { font-size: 32px; }
   .filter-wrap { width: 100%; overflow-x: auto; padding-bottom: 4px; }
   .filter { flex: 0 0 auto; }
   .course-grid { grid-template-columns: 1fr; }
   .course-cover { height: 230px; }
-  .mentors { grid-template-columns: 1fr; gap: 28px; padding: 38px 24px; }
-  .mentor-copy h2 { font-size: 34px; }
-  .mentor-card { height: 200px; }
+  .episode-grid { grid-template-columns: 1fr; }
   .search-panel { padding-left: 24px; padding-right: 24px; }
   .search-panel.open { height: 310px; }
   .search-panel input { width: calc(100% - 20px); font-size: 24px; }
