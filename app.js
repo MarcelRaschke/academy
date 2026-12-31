@@ -3,60 +3,42 @@ const courses = [
     id: 1,
     title: "DJ Foundations",
     level: "beginner",
-    lessons: 12,
-    duration: "4h 20m",
     description: "Get comfortable behind the decks. Learn your gear, find the phrasing, and make your first clean transitions.",
-    mentor: "Maya Sosa",
     units: ["Meet your setup", "The anatomy of a track", "Counting bars & phrases", "Your first transition"],
   },
   {
     id: 2,
     title: "Beatmatching in Practice",
     level: "intermediate",
-    lessons: 18,
-    duration: "6h 10m",
     description: "Train your ears and hands to keep two tracks locked together without relying on the sync button.",
-    mentor: "Leo Tanaka",
     units: ["BPM & tempo range", "Pitch fader control", "Cueing by ear", "Long blends that stay locked"],
   },
   {
     id: 3,
     title: "Build a Live Set",
     level: "advanced",
-    lessons: 14,
-    duration: "5h 45m",
     description: "Shape a room's energy with intentional track selection, pacing, and confident live decisions.",
-    mentor: "Maya Sosa",
     units: ["Read the room", "Energy mapping", "Set structure", "Recovering from a missed blend"],
   },
   {
     id: 4,
     title: "Library & Track Prep",
     level: "beginner",
-    lessons: 9,
-    duration: "2h 50m",
     description: "Build a track library that is organized, reliable, and ready for the booth.",
-    mentor: "Nia Reed",
     units: ["Finding your sound", "Tags that make sense", "Cue points", "Backups before the gig"],
   },
   {
     id: 5,
     title: "Creative Mixing",
     level: "intermediate",
-    lessons: 16,
-    duration: "5h 30m",
     description: "Use EQ, loops, and effects with intention to make transitions feel like part of the music.",
-    mentor: "Leo Tanaka",
     units: ["EQ fundamentals", "Phrase loops", "FX with restraint", "Layering percussion"],
   },
   {
     id: 6,
     title: "The Club-Ready Set",
     level: "advanced",
-    lessons: 11,
-    duration: "4h 05m",
     description: "Prepare for real-world booth setups, sound checks, handovers, and high-pressure moments.",
-    mentor: "Nia Reed",
     units: ["Booth etiquette", "Sound check", "USB & equipment prep", "The handover"],
   },
 ];
@@ -125,7 +107,7 @@ function courseCard(course) {
       <div class="course-info">
         <h3>${course.title}</h3>
         <div class="course-meta">
-          <span>${course.units.length} preview lessons · ${course.duration}</span>
+          <span>${course.units.length} preview lessons</span>
           <strong>${progress ? `${progress}%` : "Start"}</strong>
         </div>
         <div class="progress-track" aria-label="${progress}% complete">
@@ -146,15 +128,14 @@ function openCourse(courseId) {
   if (!course) return;
   const completed = completedLessons(course);
   courseDetail.innerHTML = `
-    <p class="section-kicker">${course.level} course · ${course.duration}</p>
+    <p class="section-kicker">${course.level} course</p>
     <h2 id="courseTitle">${course.title}</h2>
     <p class="dialog-lead">${course.description}</p>
-    <p class="course-mentor">Taught by <strong>${course.mentor}</strong></p>
     <div class="lesson-heading"><h3>Course preview</h3><span>${completed.length}/${course.units.length} complete</span></div>
     <ol class="lesson-list">${course.units.map((unit, index) => `
       <li>
         <span class="lesson-number">${String(index + 1).padStart(2, "0")}</span>
-        <span class="lesson-title">${unit}<small>${index < 2 ? "Lesson · 8 min" : "Practice · 12 min"}</small></span>
+        <span class="lesson-title">${unit}<small>${index < 2 ? "Lesson" : "Practice"}</small></span>
         <button class="lesson-toggle ${completed.includes(index) ? "done" : ""}" data-lesson="${index}" data-course="${course.id}" aria-label="${completed.includes(index) ? "Mark incomplete" : "Mark complete"}">${completed.includes(index) ? "✓" : "○"}</button>
       </li>`).join("")}</ol>
     <p class="demo-note">Progress is saved in this browser. Course lessons are previews; no video or paid content is connected yet.</p>
@@ -235,7 +216,7 @@ document.querySelector("#closeSearch").addEventListener("click", () => {
 function updateSearch(query) {
   const normalized = query.trim().toLowerCase();
   const matches = courses.filter((course) =>
-    `${course.title} ${course.level} ${course.description} ${course.mentor}`.toLowerCase().includes(normalized)
+    `${course.title} ${course.level} ${course.description}`.toLowerCase().includes(normalized)
   );
   searchResults.innerHTML = matches
     .map((course) => `<button class="search-result" data-course="${course.id}">${course.title}<small>${course.level}</small></button>`)
