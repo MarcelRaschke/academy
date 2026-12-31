@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="Learn DJing from beatmatching and mixing to live performance." />
+    <title>Tempo — DJ Academy</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='22' r='7' fill='%23111114'/%3E%3Ccircle cx='22' cy='10' r='7' fill='%23111114'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Tempo home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>TEMPO</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#courses">Courses</a>
+        <a href="#method">Our method</a>
+        <a href="#mentors">Mentors</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="searchButton" aria-label="Search courses">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <button class="avatar" id="profileButton" aria-label="Open profile">AM</button>
+        <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="method">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Season 2026 is open</p>
+          <h1>Build the sound.<br /><em>Own the room.</em></h1>
+          <p class="hero-lead">From first beatmatch to full set. Learn the craft with working DJs and train with purpose.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#courses">Explore courses <span aria-hidden="true">↗</span></a>
+            <button class="play-button" id="watchButton" aria-label="Watch the academy trailer">
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <span>Watch trailer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Abstract DJ performance scene">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="wave-lines" aria-hidden="true"></div>
+          <div class="deck">
+            <div class="deck-top">
+              <div class="deck-screen"><div class="screen-wave"></div><span>128.4 BPM</span></div>
+              <div class="deck-controls"><i></i><i></i><i></i></div>
+            </div>
+            <div class="deck-body">
+              <div class="platter"><div class="platter-line"></div><div class="platter-dot"></div></div>
+              <div class="platter"><div class="platter-line"></div><div class="platter-dot"></div></div>
+            </div>
+          </div>
+          <div class="student">
+            <div class="head"><span></span></div>
+            <div class="torso"></div>
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>42</strong><span>expert lessons</span></div>
+          <div><strong>12k+</strong><span>active students</span></div>
+          <div><strong>4.9</strong><span>average rating</span></div>
+        </div>
+      </section>
+
+      <section class="courses" id="courses">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Choose your path</p>
+            <h2>Courses for every level</h2>
+          </div>
+          <div class="filter-wrap">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="beginner">Beginner</button>
+            <button class="filter" data-filter="intermediate">Intermediate</button>
+            <button class="filter" data-filter="advanced">Advanced</button>
+          </div>
+        </div>
+
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+
+      <section class="mentors" id="mentors">
+        <div class="mentor-copy">
+          <p class="section-kicker">Learn from the booth</p>
+          <h2>Guidance from DJs who play it live.</h2>
+          <p>Get honest feedback, practical techniques, and the confidence to find your own lane.</p>
+        </div>
+        <div class="mentor-card">
+          <div class="mentor-portrait" aria-hidden="true">
+            <div class="portrait-head"></div>
+            <div class="portrait-body"></div>
+          </div>
+          <div class="mentor-details">
+            <span>Featured mentor</span>
+            <strong>Maya Sosa</strong>
+            <p>Festival · House · Techno</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="search-panel" id="searchPanel" aria-hidden="true">
+      <button class="close-button" id="closeSearch" aria-label="Close search">×</button>
+      <label for="courseSearch">Search the academy</label>
+      <input id="courseSearch" type="search" placeholder="Try “beatmatching”" autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <dialog class="trailer-dialog" id="trailerDialog">
+      <button class="close-button" id="closeTrailer" aria-label="Close trailer">×</button>
+      <div class="trailer-stage">
+        <div class="stage-lights"></div>
+        <button class="stage-play" id="stagePlay" aria-label="Play trailer">▶</button>
+        <p id="stageStatus">Academy preview</p>
+      </div>
+    </dialog>
+
+    <dialog class="content-dialog" id="courseDialog" aria-labelledby="courseTitle">
+      <button class="close-button" data-close="courseDialog" aria-label="Close course details">×</button>
+      <div id="courseDetail"></div>
+    </dialog>
+
+    <dialog class="content-dialog profile-dialog" id="profileDialog" aria-labelledby="profileTitle">
+      <button class="close-button" data-close="profileDialog" aria-label="Close profile">×</button>
+      <div id="profileContent"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
