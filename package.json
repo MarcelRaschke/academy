@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "python3 -m http.server 4173",
-    "check": "node --check app.js && node --check archive.js"
+    "check": "node --check app.js && node --check archive.js",
+    "test": "python3 -m unittest discover -s tests -v"
   }
 }

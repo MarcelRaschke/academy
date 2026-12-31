@@ -16,10 +16,8 @@ Run `npm run check` to validate the JavaScript syntax.
 
 ## Blue Dimension archive
 
-The archive section lists released shows from `archive.json`. To publish one:
+The archive section lists released shows from `archive.json`. That file is generated: the source is one tracklist per show in `tracklists/`.
 
-1. Create `tracklist.txt` from the Rekordbox history with the `sendungsarchiv` skill and check it.
-2. Run `python3 tools/add_episode.py path/to/tracklist.txt` (Python 3.8+).
-3. Commit `archive.json`.
+To publish a show, upload its `tracklist.txt` into `tracklists/` on github.com. The workflow in `.github/workflows/archive.yml` validates it, renames it to the broadcast date and commits the new `archive.json`. Steps and format: [tracklists/README.md](tracklists/README.md). No audio is stored in this repository.
 
-The script takes the date from the first line, accepts only Fridays (the night starts Thursday at midnight), refuses duplicates and refuses tracks still marked as open. Publish only shows you have cleared for release. No audio is stored in this repository.
+`npm test` runs the builder tests; `python3 tools/build_archive.py --check` validates the tracklists without writing (Python 3.8+).
