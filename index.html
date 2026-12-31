@@ -19,6 +19,7 @@
         <a class="active" href="#courses">Courses</a>
         <a href="#method">Our method</a>
         <a href="#mentors">Mentors</a>
+        <a href="#archive">Blue Dimension</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-button" id="searchButton" aria-label="Search courses">
@@ -110,6 +111,19 @@
           </div>
         </div>
       </section>
+
+      <section class="archive" id="archive" aria-labelledby="archiveHeading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Radio LoRa · Thursday night into Friday, 00:00–06:00</p>
+            <h2 id="archiveHeading">Blue Dimension archive</h2>
+          </div>
+          <input class="episode-search" id="episodeSearch" type="search" placeholder="Search date, artist or title" aria-label="Search the Blue Dimension archive" autocomplete="off" disabled />
+        </div>
+        <p class="archive-status" id="archiveStatus" role="status">Loading shows…</p>
+        <div class="episode-grid" id="episodeGrid"></div>
+        <p class="archive-source">Broadcast on <a href="https://lora.ch" target="_blank" rel="noopener noreferrer">Radio LoRa</a>.</p>
+      </section>
     </main>
 
     <div class="search-panel" id="searchPanel" aria-hidden="true">
@@ -138,6 +152,12 @@
       <div id="profileContent"></div>
     </dialog>
 
+    <dialog class="content-dialog" id="episodeDialog" aria-labelledby="episodeTitle">
+      <button class="close-button" data-close="episodeDialog" aria-label="Close tracklist">×</button>
+      <div id="episodeDetail"></div>
+    </dialog>
+
     <script src="app.js"></script>
+    <script src="archive.js"></script>
   </body>
 </html>
